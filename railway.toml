@@ -1,0 +1,13 @@
+# Git-driven Railway config — autodeploy from `main`.
+# Do not rely on one-off `railway up` for production.
+
+[build]
+builder = "RAILPACK"
+buildCommand = "npm ci && npm run build"
+
+[deploy]
+startCommand = "npm start"
+healthcheckPath = "/"
+healthcheckTimeout = 120
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5
