@@ -31,6 +31,26 @@ npm run dev
 npm run build
 ```
 
+## Deploy (Railway, git-driven)
+
+Production is **[Railway](https://railway.com/project/693b8fce-21f1-4ee4-917f-25b95f938b0a)** in the `drummerduck` workspace.
+
+| | |
+|--|--|
+| Project | `conjectures` |
+| Service | `web` |
+| Source | [`mewc/conjectures`](https://github.com/mewc/conjectures) `@main` |
+| URL | https://web-production-b875a.up.railway.app |
+| PR environments | enabled |
+
+**How to ship:** merge or push to `main` — Railway builds from the GitHub repo (not from local `railway up`). Config lives in `railway.toml` plus service settings (Railpack, `npm start`, `/` healthcheck).
+
+```bash
+# linked locally for logs / vars / domain only
+railway status
+railway logs --service web --lines 100
+```
+
 ## Add a mystery
 
 1. Create `src/lib/mysteries/<slug>.ts` implementing `Mystery` from `src/lib/types.ts`
